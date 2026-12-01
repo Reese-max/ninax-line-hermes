@@ -6,10 +6,10 @@
 
 ## 合併紀錄與現行路徑
 
-- #6 仍是 OPEN，GitHub 沒有留言。原 issue 的 default-branch 與產品基準均已存在相同的 Instagram 限制（`video-loop/work/profile/hooks/video_recovery.py:337–341`，兩份基準的 cascade 也都在 `video-loop/work/profile/hooks/video_takeaway_cascade.py:141–144` 嘗試 `--fetch`）。這個限制早於 PR #9。其後合併的 #9 修正 #4 的單次計費授權，#13 與 #10 屬 LINE 輸入／推送，#11 是稽核。逐份查其範圍與目前程式碼，仍無 #6 的 Gemini 實測或等效性證據，因此交付研究報告。[原 issue 的 HEAD](https://github.com/Reese-max/ninax-line-hermes/blob/638274194335a28d2d388bae21b20f2214039dfc/video-loop/work/profile/hooks/video_recovery.py#L337-L341) · [原產品基準](https://github.com/Reese-max/ninax-line-hermes/blob/e2c4785fbb222ddd1a2d54b6eb5ae3058418f4e6/video-loop/work/profile/hooks/video_recovery.py#L337-L341) · [PR #9](https://github.com/Reese-max/ninax-line-hermes/pull/9) · [PR #13](https://github.com/Reese-max/ninax-line-hermes/pull/13) · [PR #10](https://github.com/Reese-max/ninax-line-hermes/pull/10) · [PR #11](https://github.com/Reese-max/ninax-line-hermes/pull/11)
+- #6 仍是 OPEN，GitHub 沒有留言。原 issue 的兩個 Git 基準都在 `video-loop/work/profile/hooks/video_recovery.py:337–341` 限制計費擷取只接受 Instagram，在 `video-loop/work/profile/hooks/video_takeaway_cascade.py:141–144` 嘗試執行 `--fetch`。現行基準的擷取限制在 `video-loop/work/profile/hooks/video_recovery.py:409–411`，授權限制在同檔 `348–350`。#9 修正 #4 的單次計費授權，#13 與 #10 屬 LINE 輸入／推送，#11 是稽核。逐份查其範圍與目前程式碼，仍無 #6 的 Gemini 實測或等效性證據，因此交付研究報告。[原 issue 的 HEAD](https://github.com/Reese-max/ninax-line-hermes/blob/638274194335a28d2d388bae21b20f2214039dfc/video-loop/work/profile/hooks/video_recovery.py#L337-L341) · [原產品基準](https://github.com/Reese-max/ninax-line-hermes/blob/e2c4785fbb222ddd1a2d54b6eb5ae3058418f4e6/video-loop/work/profile/hooks/video_recovery.py#L337-L341) · [PR #9](https://github.com/Reese-max/ninax-line-hermes/pull/9) · [PR #13](https://github.com/Reese-max/ninax-line-hermes/pull/13) · [PR #10](https://github.com/Reese-max/ninax-line-hermes/pull/10) · [PR #11](https://github.com/Reese-max/ninax-line-hermes/pull/11)
 - 現行流程優先使用已綁定來源且足夠的快取，無可用工作時跑 `--local-only`；缺影音或時長不符時，依剩餘時間搜尋、比對候選、刷新原來源 metadata 及重新分析。階段名稱只記錄呼叫嘗試，供應商是否可用由共用入口判定。vendor 管線另有 `--no-video` 的 YouTube 字幕路徑，現行 cascade 的首次擷取未加該旗標。候選有足夠語音可先做字幕對齊，否則符合條件時可用本機候選影音比對，驗證不符會留下拒絕紀錄。`video-loop/work/profile/hooks/video_takeaway_cascade.py:105–153`、`video-loop/vendor/video-pipeline/pipeline.py:5764–5786`、`video-loop/work/profile/hooks/video_recovery.py:254–318`。
 - `metered_fetch()` 先檢查 kill switch，再用收據鎖進入 `_metered_fetch()`。授權與擷取各有 Instagram 限制。對該平台，新提交需有效且未用過的來源綁定授權，提交前即持久化消耗狀態。已提交的任務可輪詢，結果不明時不得重送，回收結果仍核對來源。`video-loop/work/profile/hooks/video_recovery.py:325–376、379–455、465–505`。#4 的授權修正已有獨立合併與該 PR 的驗證紀錄。[PR #9](https://github.com/Reese-max/ninax-line-hermes/pull/9)
-- 本機 `identity()` 解析平台、ID 與正規化 URL，`matches()` 比對平台和 ID。`snapshot()` 分別檢查時間碼、媒體雜湊及檔案戳記、音訊處理範圍、取樣畫面與證據缺口，再產生穩定證據 ID。獨立稽核查來源、引用與必要項目覆蓋，只有通過才核定摘要；未通過的輸出走通知。模型回傳 URL 或合理的時間碼，只能列為供核對的候選。`video-loop/work/profile/hooks/video_evidence.py:121–148、173–200、203–319`、`video-loop/work/profile/hooks/video_review.py:232–249、308–326`、`video-loop/work/profile/hooks/video_workflow.py:24–61`。
+- 本機 `identity()` 解析平台、ID 與正規化 URL，`matches()` 比對平台和 ID。`snapshot()` 分別檢查時間碼、媒體雜湊及檔案戳記、音訊處理範圍、取樣畫面與證據缺口，再產生穩定證據 ID。獨立稽核查來源、引用與必要項目覆蓋，只有通過才核定摘要，未通過的輸出走通知。模型回傳 URL 或合理的時間碼，只能列為供核對的候選。`video-loop/work/profile/hooks/video_evidence.py:121–148、173–200、203–321`、`video-loop/work/profile/hooks/video_review.py:232–249、308–326`、`video-loop/work/profile/hooks/video_workflow.py:24–61`。
 
 ## 重新查核外部證據
 
@@ -25,9 +25,9 @@
 
 ## 離線實驗與尚缺的驗收
 
-[實驗腳本](issue-6-offline-probe.py) 與 [原始 JSON 輸出](issue-6-offline-output.json) 使用兩組合成工作檔。分別讓本機 `snapshot()` 讀出語音 4–6 秒與畫面 11 秒，確認各自的完整 URL、平台、ID 和時間碼。腳本模擬搜尋／刷新後仍缺影音，保留實際 cascade 的分支和 `metered_fetch()`／`authorize_metered_fetch()` 的平台判斷，只有 subprocess 邊界改為同程序呼叫。兩案都讓 kill switch 保持關閉，以測到平台限制，而非緊急停止旗標。
+[實驗腳本](issue-6-offline-probe.py) 與 [原始 JSON 輸出](issue-6-offline-output.json) 使用兩組合成工作檔。本機 `snapshot()` 讀出語音 4–6 秒與畫面 11 秒，確認各自的完整 URL、平台、ID 和時間碼。預先建立工作目錄會略過首次擷取，腳本用 stub 模擬搜尋／刷新後仍缺影音，再將 `--fetch` 的 subprocess 邊界改為同程序呼叫。兩案保留實際 cascade 分支及 `metered_fetch()`／`authorize_metered_fetch()` 的平台判斷，也都關閉 kill switch 以測到平台限制。
 
-兩案顯示 `single_metered_fetch` 失敗原因皆為 `metered_source_not_supported`，核對旗標仍是 `partial`，沒有遠端任務收據，讀憑證與供應商 transport 的呼叫數均為 0，YouTube 授權也被拒絕。Windows 下使用單程序 `flock` shim，這項實驗只涵蓋來源、時間碼傳遞及平台限制，並未驗證 POSIX 併發鎖或 Gemini 對非公開影片的行為。
+兩案的 `single_metered_fetch` 都回報 `metered_source_not_supported`，證據狀態維持 `partial`。兩案都沒有遠端任務收據，讀憑證與供應商 transport 的呼叫數均為 0，YouTube 授權也被拒絕。`provider_native_calls: 0` 是腳本記錄的實驗設定，腳本未接 Gemini。Windows 下使用單程序 `flock` shim，這項實驗只涵蓋來源、時間碼傳遞及平台限制，POSIX 併發鎖與 Gemini 對非公開影片的行為仍未驗證。
 
 重跑（由 repository 根目錄執行，選一個新的工作目錄）：
 
