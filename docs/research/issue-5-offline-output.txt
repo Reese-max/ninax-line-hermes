@@ -1,0 +1,8 @@
+origin/main=fcee583bea851c9372c51a26a2ceb5fd2c7707b8
+2026-09-14-1138Z-50-persona-audit-round-1.md: rows=50 unique=50 complete=True inspected_sha=e2c4785fbb222ddd1a2d54b6eb5ae3058418f4e6 matches_origin_main=False
+2026-09-18-0540Z-50-persona-audit-round-2.md: rows=50 unique=50 complete=True inspected_sha=e2c4785fbb222ddd1a2d54b6eb5ae3058418f4e6 matches_origin_main=False
+2026-09-29-1916Z-50-persona-audit-round-3.md: rows=50 unique=50 complete=True inspected_sha=e2c4785fbb222ddd1a2d54b6eb5ae3058418f4e6 matches_origin_main=False
+metered_fixtures=not_run (POSIX fcntl required)
+.............                                                            [100%]
+13 passed in 1.40s
+pytest_exit=0
