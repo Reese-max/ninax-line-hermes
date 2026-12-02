@@ -1,0 +1,104 @@
+{
+  "result": "PASS",
+  "synthetic": true,
+  "provider_native_calls": 0,
+  "windows_flock_shim": true,
+  "cases": [
+    {
+      "source": {
+        "platform": "youtube",
+        "id": "NnxSpeech01",
+        "url": "https://www.youtube.com/watch?v=NnxSpeech01"
+      },
+      "local_item": {
+        "id": "E1",
+        "kind": "speech",
+        "text": "Turn the dial to twenty.",
+        "start": 4.0,
+        "end": 6.0,
+        "source_url": "https://www.youtube.com/watch?v=NnxSpeech01"
+      },
+      "evidence_status": "partial",
+      "gaps": [
+        "full_media_missing",
+        "audio_not_fully_processed",
+        "speech_quality_unresolved",
+        "visual_sampling_incomplete"
+      ],
+      "cascade_stages": [
+        {
+          "stage": "refresh_original_metadata",
+          "status": "failed",
+          "reason": "offline_media_unavailable"
+        },
+        {
+          "stage": "media_analysis",
+          "status": "failed",
+          "reason": "offline_media_unavailable"
+        },
+        {
+          "stage": "single_metered_fetch",
+          "status": "failed",
+          "reason": "metered_source_not_supported"
+        },
+        {
+          "stage": "media_analysis",
+          "status": "failed",
+          "reason": "offline_media_unavailable"
+        }
+      ],
+      "grant_denied": true,
+      "remote_task": {},
+      "provider_credential_calls": 0,
+      "provider_transport_calls": 0
+    },
+    {
+      "source": {
+        "platform": "youtube",
+        "id": "NnxVisual01",
+        "url": "https://www.youtube.com/watch?v=NnxVisual01"
+      },
+      "local_item": {
+        "id": "E1",
+        "kind": "visual_observation",
+        "text": "Green lamp turns on.",
+        "start": 11.0,
+        "end": 11.0,
+        "source_url": "https://www.youtube.com/watch?v=NnxVisual01"
+      },
+      "evidence_status": "partial",
+      "gaps": [
+        "full_media_missing",
+        "audio_not_fully_processed",
+        "speech_quality_unresolved",
+        "visual_sampling_incomplete"
+      ],
+      "cascade_stages": [
+        {
+          "stage": "refresh_original_metadata",
+          "status": "failed",
+          "reason": "offline_media_unavailable"
+        },
+        {
+          "stage": "media_analysis",
+          "status": "failed",
+          "reason": "offline_media_unavailable"
+        },
+        {
+          "stage": "single_metered_fetch",
+          "status": "failed",
+          "reason": "metered_source_not_supported"
+        },
+        {
+          "stage": "media_analysis",
+          "status": "failed",
+          "reason": "offline_media_unavailable"
+        }
+      ],
+      "grant_denied": true,
+      "remote_task": {},
+      "provider_credential_calls": 0,
+      "provider_transport_calls": 0
+    }
+  ]
+}
